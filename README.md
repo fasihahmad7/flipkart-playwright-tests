@@ -22,3 +22,9 @@ Five guest smoke tests for flipkart.com, written with Playwright for Python and 
     python -m pytest --headed -k test_03      # a single test
 
 Results are written to `report.html`. Failure screenshots go to `test-results/`.
+
+## Presentation
+
+The demo slides are in [docs/Flipkart_Playwright_Demo.pptx](docs/Flipkart_Playwright_Demo.pptx).
+
+This is an independent demo project and is not affiliated with Flipkart.
