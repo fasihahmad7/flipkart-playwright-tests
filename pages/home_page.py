@@ -14,10 +14,10 @@ class HomePage:
     def open(self):
         self.page.goto("/", wait_until="domcontentloaded")
 
-    def close_login_popup(self):
+    def close_login_popup(self, timeout: int = 15_000):
         """The popup is not shown on every visit, so its absence is fine."""
         try:
-            self.login_popup_close.click(timeout=6_000)
+            self.login_popup_close.click(timeout=timeout)
         except PlaywrightTimeoutError:
             pass
 
@@ -31,5 +31,10 @@ class HomePage:
         return SearchPage(self.page)
 
     def open_cart(self):
-        self.cart_link.click()
+        try:
+            self.cart_link.click(timeout=5_000)
+        except PlaywrightTimeoutError:
+            # On a slow connection the login popup can appear late and cover the link.
+            self.close_login_popup()
+            self.cart_link.click()
         self.page.wait_for_url("**/viewcart**", wait_until="domcontentloaded")
